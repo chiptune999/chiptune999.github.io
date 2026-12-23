@@ -33,9 +33,7 @@ aside{position:sticky;top:14px;box-shadow:0 10px 28px #2945660d}
 .total h2{font-size:16px;font-weight:500;color:#ccdef4}.sum{font-weight:700;font-size:39px;letter-spacing:-1.4px}
 #blocks{font-size:13px;color:var(--mint)}
 #bill{padding:16px 20px}.line{padding:5px 0;align-items:baseline;font-size:14px}
-.subtotal{padding-top:10px;margin-top:9px;border-top:1px solid var(--line);font-weight:650}
-#status{font-size:13px;margin:0 20px 16px;color:#74501e;background:#fff6e3;border-radius:9px;padding:10px 12px}
-#status:empty{display:none}
+.bill-total{padding-top:10px;margin-top:9px;border-top:1px solid var(--line);font-weight:650}
 .work{padding:12px 20px 16px;border-top:1px solid var(--line)}
 .work label{display:flex;align-items:center;gap:10px;font-weight:650;margin-bottom:6px}.work input{width:21px;height:21px;accent-color:var(--blue)}
 .explain{padding:16px 21px;color:var(--sub);font-size:13px}
@@ -71,7 +69,6 @@ aside{position:sticky;top:14px;box-shadow:0 10px 28px #2945660d}
 <div class="total" aria-live="polite"><h2>Итого</h2><div class="sum" id="sum">0 ₽</div><div id="blocks"></div></div>
 <div id="bill"></div>
 <div class="work"><label><input id="flash" type="checkbox">Заливка прошивок через меня</label><div class="brief" id="labor"></div></div>
-<div id="status"></div>
 <div class="actions">
 <button type="button" id="copy" aria-live="polite">Копировать</button>
 <button type="button" id="clear">Сбросить</button>
@@ -153,9 +150,8 @@ function render(){
  $("sum").textContent=$("mobile").textContent=rub(q.amount);
  $("blocks").textContent=q.blocks.length?q.blocks.join("  +  "):"На один автомобиль";
  const line=([key,n])=>`<div class="line"><span>${key}</span><span class="price">${rub(n)}</span></div>`;
- $("bill").innerHTML=q.lines.length?q.lines.map(line).join("")+`<div class="line subtotal">Файлы <span>${rub(q.files)}</span></div><div class="line">Заливка <span>${$("flash").checked?rub(q.labor):"Не выбрана"}</span></div>`:'<p class="brief">Здесь появится стоимость выбранных доработок и заливки.</p>';
+ $("bill").innerHTML=q.lines.length?q.lines.map(line).join("")+`<div class="line">Заливка <span>${$("flash").checked?rub(q.labor):"Не выбрана"}</span></div><div class="line bill-total">Итого <span>${rub(q.amount)}</span></div>`:'<p class="brief">Здесь появится стоимость выбранных доработок и заливки.</p>';
  $("labor").textContent=q.blocks.length?($("flash").checked?"":"Можно добавить за "+rub(q.possible)+". ")+q.work.map(([k,n])=>k+" — "+rub(n)).join(" · "):"Цена зависит от выбранных блоков.";
- $("status").textContent=q.blocks.length?"Цена зависит от версии ПО и совместимости комплекта.":"";
  $("copy").textContent="Копировать";
  $("copybox").textContent="";
 }
@@ -165,7 +161,6 @@ function calculation(){
  return [
   "ChipTune · Ford Focus II",
   ...q.lines.map(([name,price])=>name+" — "+rub(price)),
-  "Файлы — "+rub(q.files),
   flash&&q.work.length?"Заливка — "+rub(q.labor)+" ("+q.work.map(([k])=>k).join(" + ")+")":"Без заливки",
   "Итого — "+rub(q.amount)
  ].join("\n");
