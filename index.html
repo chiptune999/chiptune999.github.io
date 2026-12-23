@@ -159,7 +159,7 @@ function calculation(){
  const flash=$("flash").checked;
  const q=quote(selected,flash);
  return [
-  "ChipTune · Ford Focus II",
+  "Ford Focus II",
   ...q.lines.map(([name,price])=>name+" — "+rub(price)),
   flash&&q.work.length?"Заливка — "+rub(q.labor)+" ("+q.work.map(([k])=>k).join(" + ")+")":"Без заливки",
   "Итого — "+rub(q.amount)
